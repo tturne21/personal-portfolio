@@ -645,3 +645,23 @@
     transition: none;
   }
 }
+
+/* Keep only the case study navigation sticky */
+
+.interactive-case-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.case-study [id] {
+  scroll-margin-top: 85px;
+}
+
+.case-nav-track {
+  padding-block: 0.35rem;
+}
+
+.case-nav-button {
+  min-height: 44px;
+}

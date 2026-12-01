@@ -146,3 +146,9 @@
 .header-nav-link[aria-current]::after {
   transform: scaleX(1);
 }
+
+/* Allow the main header to scroll away */
+.site-header {
+  position: relative;
+  top: auto;
+}

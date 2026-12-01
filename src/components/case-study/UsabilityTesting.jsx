@@ -1,3 +1,4 @@
+import { Tabs, Expandable } from './InteractiveControls'
 
 const tasks = [
   {
@@ -151,7 +152,16 @@ function UsabilityTesting() {
 
         {/* Early peer testing */}
 
-        <div className="testing-stage">
+        <Tabs
+    label="Usability testing and results"
+    labels={[
+      'Peer Feedback',
+      'Methodology',
+      'Participant Results',
+      'Design Iterations',
+    ]}
+  >
+<div className="testing-stage">
 
           <p className="eyebrow">
             Round 01 / Early Peer Testing
@@ -482,10 +492,12 @@ function UsabilityTesting() {
           </div>
 
         </div>
+</Tabs>
 
         {/* Testing limitations */}
 
-        <div className="testing-limitations">
+        <Expandable title="Testing limitations and scope">
+    <div className="testing-limitations">
 
           <p className="eyebrow">
             Testing Limitations
@@ -510,7 +522,7 @@ function UsabilityTesting() {
             our final implementation.
           </p>
 
-        </div>
+        </div></Expandable>
 
         <p className="case-source">
           Sources: Assignment 4 — Peer Usability

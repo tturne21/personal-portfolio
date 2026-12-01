@@ -1,6 +1,6 @@
 
 import headshot from '../assets/headshot.webp'
-import '../styles/hero.css'
+import '../styles/Hero.css'
 import { Link } from 'react-router-dom'
 
 function Hero() {

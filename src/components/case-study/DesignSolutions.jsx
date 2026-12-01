@@ -1,3 +1,4 @@
+import { Tabs } from './InteractiveControls'
 
 import originalHomepage from '../../assets/projects/temu/original/homepage-clutter.webp'
 import originalNavigation from '../../assets/projects/temu/original/product-navigation.webp'
@@ -183,7 +184,10 @@ function DesignSolutions() {
 
         </div>
 
-        <div className="solutions-list">
+        <Tabs
+    label="Explore design solutions"
+    labels={solutions.map(item => item.title)}
+  >
 
           {solutions.map((item, index) => (
             <article
@@ -258,7 +262,7 @@ function DesignSolutions() {
             </article>
           ))}
 
-        </div>
+        </Tabs>
 
         <p className="case-source">
           Sources: Team heuristic evaluation,

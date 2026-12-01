@@ -1,3 +1,4 @@
+import { Tabs, Carousel } from './InteractiveControls'
 
 import categorySketch from '../../assets/projects/temu/sketches/category.webp'
 import homepageSketch from '../../assets/projects/temu/sketches/homepage.webp'
@@ -194,7 +195,11 @@ function DesignProcess() {
 
         {/* Paper sketches */}
 
-        <div className="design-stage">
+        <Tabs
+    label="Design process stages"
+    labels={['Sketches', 'Wireframes', 'Prototype']}
+  >
+<div className="design-stage">
 
           <div className="design-stage__heading">
             <p className="eyebrow">
@@ -213,7 +218,10 @@ function DesignProcess() {
             </p>
           </div>
 
-          <div className="design-sketch-grid">
+          <Carousel
+    label="Low-fidelity sketches"
+    labels={sketches.map(item => item.title)}
+  >
 
             {sketches.map((sketch) => (
               <DesignFigure
@@ -223,7 +231,7 @@ function DesignProcess() {
               />
             ))}
 
-          </div>
+          </Carousel>
 
           <p className="case-source">
             Source: Assignment 3 — Design Concept
@@ -261,7 +269,10 @@ function DesignProcess() {
 
           </div>
 
-          <div className="design-wireframe-grid">
+          <Carousel
+    label="Desktop and mobile wireframes"
+    labels={['Desktop Wireframes', 'Mobile Wireframes']}
+  >
 
             <DesignFigure
               image={desktopWireframe}
@@ -275,7 +286,7 @@ function DesignProcess() {
               description="Adapting shopping interactions and page layouts to smaller screens."
             />
 
-          </div>
+          </Carousel>
 
           <div className="design-links">
 
@@ -333,7 +344,10 @@ function DesignProcess() {
 
           </div>
 
-          <div className="design-prototype-grid">
+          <Carousel
+    label="Interactive prototypes"
+    labels={prototypes.map(item => item.title)}
+  >
 
             {prototypes.map((prototype) => (
               <DesignFigure
@@ -342,13 +356,14 @@ function DesignProcess() {
               />
             ))}
 
-          </div>
+          </Carousel>
 
           <p className="case-source">
             Source: Team Figma prototype export.
           </p>
 
         </div>
+</Tabs>
 
       </div>
     </section>

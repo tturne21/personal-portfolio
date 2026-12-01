@@ -1,3 +1,4 @@
+import { Carousel, Expandable } from './InteractiveControls'
 
 import homepage from '../../assets/projects/temu/final/homepage.webp'
 import productDetails from '../../assets/projects/temu/final/product-details.webp'
@@ -130,7 +131,10 @@ function FinalOutcome() {
 
         {/* Final website gallery */}
 
-        <div className="outcome-gallery">
+        <Carousel
+    label="Final redesigned website screenshots"
+    labels={finalScreens.map(screen => screen.title)}
+  >
 
           {finalScreens.map((screen) => (
             <figure
@@ -164,7 +168,7 @@ function FinalOutcome() {
             </figure>
           ))}
 
-        </div>
+        </Carousel>
 
         {/* Final validation */}
 
@@ -186,7 +190,8 @@ function FinalOutcome() {
             interface behavior.
           </p>
 
-          <div className="validation-grid">
+          <Expandable title="View final validation and quality checks">
+    <div className="validation-grid">
 
             {validationAreas.map((area) => (
               <article
@@ -208,7 +213,7 @@ function FinalOutcome() {
               </article>
             ))}
 
-          </div>
+          </div></Expandable>
 
           <p className="outcome-note">
             These implementation checks evaluated
@@ -269,7 +274,8 @@ function FinalOutcome() {
 
         {/* Future improvements */}
 
-        <div className="future-improvements">
+        <Expandable title="Explore future improvements">
+    <div className="future-improvements">
 
           <p className="eyebrow">
             Looking Ahead
@@ -297,7 +303,7 @@ function FinalOutcome() {
             error rates, and user satisfaction.
           </p>
 
-        </div>
+        </div></Expandable>
 
         {/* Final project call to action */}
 

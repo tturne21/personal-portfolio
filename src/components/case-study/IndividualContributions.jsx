@@ -1,3 +1,4 @@
+import { Tabs } from './InteractiveControls'
 
 import productCards from '../../assets/projects/temu/final/product-cards.webp'
 import productDetails from '../../assets/projects/temu/final/product-details.webp'
@@ -210,7 +211,10 @@ function IndividualContributions() {
 
         </div>
 
-        <div className="contributions-list">
+        <Tabs
+    label="Explore my individual contributions"
+    labels={contributions.map(item => item.title)}
+  >
 
           {contributions.map((item) => (
             <article
@@ -276,7 +280,7 @@ function IndividualContributions() {
             </article>
           ))}
 
-        </div>
+        </Tabs>
 
         <div className="deployment-contribution">
 

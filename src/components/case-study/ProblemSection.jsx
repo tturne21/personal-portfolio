@@ -1,3 +1,4 @@
+import { Accordion } from './InteractiveControls'
 
 import dealCategories from '../../assets/projects/temu/original/deal-categories.webp'
 import productNavigation from '../../assets/projects/temu/original/product-navigation.webp'
@@ -134,48 +135,51 @@ function ProblemSection() {
           </p>
         </div>
 
-        <div className="case-findings-grid">
+        
+        <Accordion
+          label="Eight heuristic evaluation findings"
+          items={findings.map((finding, index) => ({
+            title: finding.title,
+            content: (
+              <article className="research-detail">
+                <div className="research-detail__text">
+                  <p className="eyebrow">
+                    Finding {String(index + 1).padStart(2, '0')}
+                  </p>
 
-          {findings.map((finding, index) => (
-            <article
-              key={finding.title}
-              className="case-finding"
-            >
-              <figure className="case-finding__figure">
-                <img
-                  src={finding.image}
-                  alt={`Annotated Temu evaluation: ${finding.title}`}
-                  {...getImageDimensions(finding.image)}
-                  loading="lazy"
-                  decoding="async"
-                />
+                  <h4>Usability heuristic</h4>
+                  <p>{finding.heuristic}</p>
 
-                <figcaption>
-                  Original Temu website — Heuristic evaluation
-                </figcaption>
-              </figure>
+                  <h4>Identified problem</h4>
+                  <p>{finding.description}</p>
+                </div>
 
-              <div className="case-finding__content">
+                <figure className="research-detail__image">
+                  <a
+                    href={finding.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View full-size ${finding.title}`}
+                  >
+                    <img
+                      src={finding.image}
+                      alt={`Annotated Temu evaluation: ${finding.title}`}
+                      {...getImageDimensions(finding.image)}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
 
-                <p className="case-finding__number">
-                  Finding {String(index + 1).padStart(2, '0')}
-                </p>
-
-                <h3>{finding.title}</h3>
-
-                <p className="case-finding__heuristic">
-                  {finding.heuristic}
-                </p>
-
-                <p className="case-finding__description">
-                  {finding.description}
-                </p>
-
-              </div>
-            </article>
-          ))}
-
-        </div>
+                  <figcaption>
+                    Original Temu website — Heuristic evaluation.
+                    Select the image to enlarge.
+                  </figcaption>
+                </figure>
+              </article>
+            ),
+          }))}
+        />
+        
 
         <p className="case-source">
           Source: Team Wolf — Heuristic Evaluation

@@ -1,0 +1,647 @@
+
+/* =====================================================
+   INTERACTIVE CASE STUDY
+   ===================================================== */
+
+.case-study {
+  overflow: visible;
+}
+
+.case-study .case-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.case-study .case-section__heading {
+  margin-bottom: 1.75rem;
+}
+
+.case-study [hidden] {
+  display: none !important;
+}
+
+.interactive-number {
+  color: #80653e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.interactive-accordion button,
+.interactive-tabs button,
+.interactive-carousel button,
+.interactive-case-nav button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.interactive-accordion button:focus-visible,
+.interactive-tabs button:focus-visible,
+.interactive-carousel button:focus-visible,
+.interactive-carousel:focus-visible,
+.interactive-case-nav button:focus-visible,
+.interactive-details summary:focus-visible,
+.interactive-tabpanel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Sticky navigation */
+
+.interactive-case-nav {
+  position: sticky;
+  z-index: 90;
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 4%);
+}
+
+.interactive-case-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.case-nav-label {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.case-nav-track {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+  padding: 0.5rem 0.25rem;
+}
+
+.case-nav-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 180ms, color 180ms;
+}
+
+.case-nav-button span {
+  font-size: 0.65rem;
+}
+
+.case-nav-button:hover {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.case-nav-button.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Research accordion */
+
+.interactive-accordion {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.accordion-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  transition: border-color 180ms;
+}
+
+.accordion-item.is-open {
+  border-color: var(--color-primary);
+}
+
+.accordion-heading {
+  margin: 0;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.accordion-trigger:hover {
+  background: var(--color-secondary);
+}
+
+.accordion-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.accordion-icon {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.accordion-panel {
+  padding: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  animation: case-reveal 220ms ease-out;
+}
+
+.research-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.research-detail__text h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.research-detail__text p:not(.eyebrow) {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.research-detail__image {
+  margin: 0;
+  min-width: 0;
+}
+
+.research-detail__image a {
+  display: block;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.research-detail__image img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 35vw, 380px);
+  object-fit: contain;
+}
+
+.research-detail__image figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+/* Tabs and contribution selectors */
+
+.interactive-tabs {
+  margin-top: 1.5rem;
+  min-width: 0;
+}
+
+.interactive-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.65rem;
+  background: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.interactive-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background 180ms, color 180ms;
+}
+
+.interactive-tab:hover {
+  background: var(--color-surface);
+}
+
+.interactive-tab.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.interactive-tab.is-active .interactive-number {
+  color: #fff;
+  opacity: 0.85;
+}
+
+.interactive-tabpanel {
+  min-width: 0;
+  animation: case-reveal 240ms ease-out;
+}
+
+.design-process .interactive-tablist,
+.usability-testing .interactive-tablist {
+  flex-wrap: nowrap;
+}
+
+.design-solutions .interactive-tablist,
+.individual-contributions .interactive-tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.design-solutions .interactive-tab,
+.individual-contributions .interactive-tab {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.interactive-tabpanel > .design-stage,
+.interactive-tabpanel > .testing-stage {
+  margin-top: 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border: 0;
+}
+
+.interactive-tabpanel > .solution-item,
+.interactive-tabpanel > .contribution-item {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.interactive-tabpanel .contribution-content {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+.interactive-tabpanel .contribution-images {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+/* Screenshot carousels */
+
+.interactive-carousel {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.carousel-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.carousel-counter {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.carousel-arrows {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.carousel-arrows button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  transition: background 180ms, color 180ms;
+}
+
+.carousel-arrows button:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.carousel-arrows button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carousel-slide {
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.carousel-slide .design-figure,
+.carousel-slide .outcome-screen {
+  margin: 0;
+  box-shadow: none;
+  width: 100%;
+}
+
+.carousel-slide .design-figure__image-link,
+.carousel-slide .outcome-screen > a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-background);
+}
+
+.carousel-slide .design-figure img,
+.carousel-slide .outcome-screen img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 42vw, 500px);
+  object-fit: contain;
+}
+
+.carousel-slide .design-figure--sketch img {
+  height: clamp(280px, 45vw, 540px);
+}
+
+.carousel-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.carousel-dot span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b7b1a8;
+  transition: width 180ms, background 180ms;
+}
+
+.carousel-dot.is-active span {
+  width: 24px;
+  border-radius: 10px;
+  background: var(--color-primary);
+}
+
+.carousel-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* Expandable supplementary details */
+
+.interactive-details {
+  margin-block: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.interactive-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary);
+  list-style: none;
+}
+
+.interactive-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.interactive-details summary:hover {
+  background: var(--color-secondary);
+}
+
+.details-icon::before {
+  content: '+';
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.interactive-details[open] .details-icon::before {
+  content: '−';
+}
+
+.interactive-details__content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.interactive-details__content .testing-limitations,
+.interactive-details__content .future-improvements {
+  margin: 0;
+}
+
+/* Compact supporting sections */
+
+.case-study .design-goals-grid {
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.case-study .design-goal {
+  padding: 1.25rem;
+}
+
+.case-study .deployment-contribution,
+.case-study .outcome-stage,
+.case-study .outcome-cta {
+  margin-top: 2rem;
+}
+
+.case-study .reflection-grid {
+  gap: 1rem;
+}
+
+.case-study .reflection-card {
+  padding: 1.25rem;
+}
+
+.case-study .case-source {
+  margin-top: 1.25rem;
+}
+
+/* Subtle transitions */
+
+@keyframes case-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .case-nav-label {
+    display: none;
+  }
+
+  .interactive-case-nav__inner {
+    display: block;
+  }
+
+  .design-solutions .interactive-tablist,
+  .individual-contributions .interactive-tablist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .case-study .case-section {
+    padding-block: 2.5rem;
+  }
+
+  .case-nav-button {
+    font-size: 0.75rem;
+    padding-inline: 0.65rem;
+  }
+
+  .research-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .accordion-trigger {
+    padding: 0.9rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1.25rem;
+    gap: 0.5rem;
+  }
+
+  .accordion-title {
+    font-size: 0.9rem;
+  }
+
+  .accordion-panel {
+    padding: 1rem;
+  }
+
+  .interactive-tablist {
+    padding: 0.5rem;
+    gap: 0.35rem;
+  }
+
+  .interactive-tab {
+    font-size: 0.78rem;
+    padding: 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .design-process .interactive-tablist,
+  .usability-testing .interactive-tablist {
+    flex-wrap: wrap;
+  }
+
+  .usability-testing .interactive-tab {
+    flex-basis: 45%;
+  }
+
+  .interactive-tabpanel > .solution-item,
+  .interactive-tabpanel > .contribution-item {
+    padding: 1rem;
+  }
+
+  .carousel-slide .design-figure img,
+  .carousel-slide .outcome-screen img {
+    height: 300px;
+  }
+
+  .carousel-slide .design-figure--sketch img {
+    height: 340px;
+  }
+
+  .carousel-counter {
+    font-size: 0.8rem;
+  }
+
+  .interactive-carousel {
+    padding: 0.85rem;
+  }
+
+  .carousel-hint {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .design-solutions .interactive-tablist,
+  .individual-contributions .interactive-tablist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-tabpanel,
+  .accordion-panel {
+    animation: none;
+  }
+
+  .interactive-tab,
+  .case-nav-button,
+  .carousel-arrows button,
+  .carousel-dot span {
+    transition: none;
+  }
+}
